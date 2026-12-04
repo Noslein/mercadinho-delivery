@@ -7,7 +7,7 @@ class CategoriaSerializer(serializers.ModelSerializer):
         fields = ['id', 'nome']
 
 class ProdutoSerializer(serializers.ModelSerializer):
-    categoria = CategoriaSerializer(source='categoria.nome', read_only=True)
+    categoria = serializers.StringRelatedField()
 
     class Meta:
         model = Produto
