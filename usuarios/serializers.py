@@ -17,6 +17,4 @@ class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = ('id', 'first_name', 'last_name', 'email', 'papel', 'celular')
-        extra_kwargs = {
-            'read_only_fields': ('papel'),
-        }
+        read_only_fields = ('papel',)
