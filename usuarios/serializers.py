@@ -12,3 +12,11 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return CustomUser.objects.create_user(**validated_data)
+
+class UsuarioSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ('id', 'first_name', 'last_name', 'email', 'papel', 'celular')
+        extra_kwargs = {
+            'read_only_fields': ('papel'),
+        }
