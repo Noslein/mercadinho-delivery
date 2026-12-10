@@ -18,7 +18,7 @@ Content-Type: application/json
   "email": "cliente.testes@exemplo.com",
   "first_name": "Cliente",
   "celular": "85999999999",
-  "password": "uma-senha-forte-235"
+  "password": "uma-senha-forte-123"
 }
 
 ### Me sem token
@@ -28,10 +28,10 @@ GET http://127.0.0.1:8000/api/v1/auth/me/
 GET http://127.0.0.1:8000/api/v1/auth/me/
 Authorization: Bearer LOGIN_ACCESS
 
+### Listar TODOS os pedidos (só admin)
+GET http://127.0.0.1:8000/api/v1/admin/pedidos/
+Authorization: Bearer LOGIN_ACCESS
+
 ### Teste de listagem de pedidos
 GET http://127.0.0.1:8000/api/v1/pedidos/
 Authorization: Bearer LOGIN_ACCESS
-
-  "itens": [
-    {"produto": 1, "quantidade": 2}
-  ]
