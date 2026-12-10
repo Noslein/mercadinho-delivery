@@ -1,7 +1,7 @@
 from django.urls import path
-from pedidos.views import PedidoCreateView
+from pedidos.views import PedidoListCreateView
 
 
 urlpatterns = [
-    path('pedidos/', PedidoCreateView.as_view(), name='pedido-criar')
+    path('pedidos/', PedidoListCreateView.as_view(), name='pedido-criar')
 ]

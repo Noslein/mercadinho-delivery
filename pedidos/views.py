@@ -1,15 +1,15 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
-from pedidos.models import ItemPedido
-from .serializers import ItemPedidoSerializer, PedidoCreateSerializer
+from .models import Pedido
+from .serializers import PedidoCreateSerializer, PedidoSerializer
 
-
-class ItemPedidoView(generics.ListCreateAPIView):
-    serializer_class = ItemPedidoSerializer
+class PedidoListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return ItemPedido.objects.all()
+        return Pedido.objects.filter(cliente=self.request.user).prefetch_related('itens__produto')
 
-class PedidoCreateView(generics.CreateAPIView):
-    serializer_class = PedidoCreateSerializer
-    permission_classes = [IsAuthenticated]
+    def get_serializer_class(self):
+        if self.request.method == 'POST':
+            return PedidoCreateSerializer
+        return PedidoSerializer

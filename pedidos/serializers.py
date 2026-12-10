@@ -48,4 +48,18 @@ class PedidoCreateSerializer(serializers.ModelSerializer):
 
         return pedido
 
-                
+class ItemPedidoLeituraSerializer(serializers.ModelSerializer):
+    produto = serializers.StringRelatedField()
+
+    class Meta:
+        model = ItemPedido
+        fields = ('produto', 'quantidade', 'preco_unitario')
+        read_only_fields = ('quantidade', 'preco_unitario')
+
+class PedidoSerializer(serializers.ModelSerializer):
+    itens = ItemPedidoLeituraSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Pedido
+        fields = ('id', 'endereco', 'pagamento', 'total', 'itens', 'criado_em', 'status')
+        read_only_fields = fields
