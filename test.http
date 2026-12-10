@@ -15,10 +15,10 @@ POST http://127.0.0.1:8000/api/v1/auth/registro/
 Content-Type: application/json
 
 {
-  "email": "cliente.teste@exemplo.com",
+  "email": "cliente.testes@exemplo.com",
   "first_name": "Cliente",
   "celular": "85999999999",
-  "password": "uma-senha-forte-123"
+  "password": "uma-senha-forte-234"
 }
 
 ### Me sem token
@@ -27,3 +27,16 @@ GET http://127.0.0.1:8000/api/v1/auth/me/
 ### Me com token
 GET http://127.0.0.1:8000/api/v1/auth/me/
 Authorization: Bearer LOGIN_ACCESS
+
+### Teste de criação de pedido
+POST http://127.0.0.1:8000/api/v1/pedidos/
+Authorization: Bearer LOGIN_ACCESS
+Content-Type: application/json
+
+{
+  "endereco": "Rua Exemplo, 100 - Aldeota",
+  "pagamento": "pix",
+  "itens": [
+    {"produto": 1, "quantidade": 1}
+  ]
+}

@@ -1,3 +1,15 @@
-from django.shortcuts import render
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from pedidos.models import ItemPedido
+from .serializers import ItemPedidoSerializer, PedidoCreateSerializer
 
-# Create your views here.
+
+class ItemPedidoView(generics.ListCreateAPIView):
+    serializer_class = ItemPedidoSerializer
+
+    def get_queryset(self):
+        return ItemPedido.objects.all()
+
+class PedidoCreateView(generics.CreateAPIView):
+    serializer_class = PedidoCreateSerializer
+    permission_classes = [IsAuthenticated]
